@@ -3,7 +3,6 @@ package com.proximageracao.luxury;
 import com.proximageracao.luxury.config.Config;
 import com.proximageracao.luxury.gui.MainScreen;
 import com.proximageracao.luxury.module.*;
-import com.proximageracao.luxury.module.Module;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -24,9 +23,9 @@ public class LuxuryClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (openGui.wasPressed()) mc.setScreen(new MainScreen());
-            if (++ticks % 100 == 0) Config.flush();
+            if (++ticks % 100 == 0) Config.flush();            // salva no disco no maximo a cada 5 s
             if (mc.player == null) return;
-            Module[] a = Modules.active;
+            Module[] a = Modules.active;                        // so modulos ligados, sem alocar
             for (int i = 0; i < a.length; i++) a[i].tick();
         });
         ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> Config.flush());
