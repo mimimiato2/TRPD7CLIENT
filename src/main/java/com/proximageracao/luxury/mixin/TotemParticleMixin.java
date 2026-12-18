@@ -4,6 +4,7 @@ import com.proximageracao.luxury.module.*;
 import com.proximageracao.luxury.module.Module;
 import net.minecraft.client.particle.TotemParticle;
 import net.minecraft.util.math.random.Random;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Totem Pops: cor das particulas da ativacao do totem. */
 @Mixin(TotemParticle.class)
 public abstract class TotemParticleMixin {
-    @Shadow protected Random random;
+    @Shadow @Final protected Random random;
     @Shadow public abstract void setColor(float r, float g, float b);
 
     @Inject(method = "<init>", at = @At("TAIL"))
